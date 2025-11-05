@@ -1,0 +1,368 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+:root {
+  --primary-color: #6d5dcf; /* A nice purple */
+  --secondary-color: #f2f2f2;
+  --text-color: #333;
+  --light-text-color: #fff;
+  --glass-color: rgba(255, 255, 255, 0.25); /* The "glass" panel color */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --blur-value: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--text-color);
+  line-height: 1.6;
+
+  /* This is the background that will be blurred */
+  background: linear-gradient(135deg, #a8ff78, #78ffd6);
+  background-attachment: fixed;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content-wrap {
+  flex: 1;
+}
+
+/* Header - APPLYING GLASSMORPHISM */
+.header {
+  background: var(--glass-color);
+  border-bottom: var(--glass-border);
+  backdrop-filter: blur(var(--blur-value));
+  -webkit-backdrop-filter: blur(var(--blur-value)); /* For Safari */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  text-decoration: none;
+  /* Adding a text shadow to make it pop from the blur */
+  text-shadow: 0px 1px 3px rgba(0,0,0,0.1);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: var(--primary-color);
+}
+
+/* Hero Section (Home) */
+.hero-section {
+  display: flex;
+  min-height: 90vh;
+  width: 100%;
+}
+
+.hero-left {
+  flex-basis: 50%;
+  padding: 8rem 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--text-color);
+  line-height: 1.1;
+  text-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-title span {
+  color: var(--primary-color);
+}
+
+.search-container {
+  margin-top: 2rem;
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 1rem;
+  font-size: 1rem;
+  border: var(--glass-border);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  /* Glass effect for input */
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.search-button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--light-text-color);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+  background-color: #564ab1;
+}
+
+.hero-right {
+  flex-basis: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  /* Glass container for the image */
+  margin: 2rem;
+  border-radius: 16px;
+  background: var(--glass-color);
+  border: var(--glass-border);
+  backdrop-filter: blur(var(--blur-value));
+  -webkit-backdrop-filter: blur(var(--blur-value));
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.image-display-placeholder {
+  font-size: 1.5rem;
+  color: #333;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Image Carousel */
+.image-carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 16px; /* Match parent */
+  overflow: hidden; /* Clip images to rounded corners */
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  animation: fadeIn 1s forwards;
+}
+
+.carousel-image.active {
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* About Us Section */
+.about-section {
+  padding: 6rem 10%;
+  text-align: center;
+  
+  /* Glass effect for the section */
+  margin: 2rem 5%;
+  border-radius: 16px;
+  background: var(--glass-color);
+  border: var(--glass-border);
+  backdrop-filter: blur(var(--blur-value));
+  -webkit-backdrop-filter: blur(var(--blur-value));
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+}
+
+.about-section p {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto 1.5rem auto;
+  color: #333; /* Darker text for readability on glass */
+}
+
+/* Contact Us Section */
+.contact-section {
+  padding: 6rem 10%;
+  text-align: center;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  /* Glass effect for the form */
+  padding: 2.5rem;
+  border-radius: 16px;
+  background: var(--glass-color);
+  border: var(--glass-border);
+  backdrop-filter: blur(var(--blur-value));
+  -webkit-backdrop-filter: blur(var(--blur-value));
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.form-input,
+.form-textarea {
+  padding: 1rem;
+  font-size: 1rem;
+  border: var(--glass-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  font-family: 'Roboto', sans-serif;
+  
+  /* Glass effect for inputs */
+  background: rgba(255, 255, 255, 0.5);
+  color: #333;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #555;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.submit-button {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--light-text-color);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: #564ab1;
+}
+
+/* Footer */
+.footer {
+  padding: 2rem 5%;
+  /* Making footer a "frosted glass" */
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--light-text-color);
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .hero-left {
+    padding: 4rem 5%;
+    text-align: center;
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .search-container {
+    max-width: none;
+  }
+
+  .hero-right {
+    min-height: 400px;
+    margin: 1rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .about-section, .contact-section {
+    padding: 4rem 5%;
+    margin: 1rem;
+  }
+  
+  .contact-form {
+    padding: 1.5rem;
+  }
+}
